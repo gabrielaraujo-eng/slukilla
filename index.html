@@ -28,7 +28,7 @@
   <canvas id="game" width="1000" height="560"></canvas>
 
   <section id="menu" class="panel">
-    <small>JOGO DE LUTA · v1.3.1</small>
+    <small>JOGO DE LUTA · v1.3.2</small>
     <h1><span>S</span>LU<span>KILL</span>A</h1>
     <p>Leia o adversário. Controle a distância. Puna o erro.</p>
 
@@ -41,8 +41,16 @@
     </div>
 
     <button id="start-match" class="primary">COMEÇAR DUELO</button>
+    <button id="open-chapters" class="secondary hidden">SELECIONAR CAPÍTULO</button>
     <button id="open-controls" class="secondary">CONFIGURAÇÕES</button>
     <div class="keys-summary" id="keys-summary"></div>
+  </section>
+
+  <section id="chapter-menu" class="panel hidden">
+    <button class="close" id="close-chapters">×</button>
+    <h2>SELECIONAR CAPÍTULO</h2>
+    <p class="hint">Só é possível rejogar capítulos já concluídos. Vença o próximo duelo para liberar a continuação.</p>
+    <div id="chapter-list"></div>
   </section>
 
   <section id="controls-menu" class="panel hidden">

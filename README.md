@@ -10,7 +10,7 @@ SluKilla é um jogo de luta lateral para navegador em que vencer depende de leit
 
 ## O que jogar
 
-- **Modo história:** campanha de quatro capítulos com adversários progressivos, progresso salvo no navegador e rival final.
+- **Modo história:** campanha de quatro capítulos com adversários progressivos, progresso salvo no navegador, seleção para rejogar capítulos liberados e rival final.
 - **Bot:** dificuldades treino, normal, difícil e impossível.
 - **2 jogadores:** duelo local no mesmo teclado.
 - **Treino:** vida infinita, hitboxes, frame data e reset de posição.
@@ -27,7 +27,7 @@ O P1 configura as teclas no menu. O P2 local usa as setas para movimento, `K` e 
 
 ## Versão atual
 
-A versão atual é a **SluKilla v1.3.1**, com quatro chefes de comportamento distinto, áudio procedural do navegador com controle nas configurações e SEO preparado para publicação no GitHub Pages.
+A versão atual é a **SluKilla v1.3.2**, com quatro chefes de comportamento distinto, áudio procedural do navegador com controle nas configurações e SEO preparado para publicação no GitHub Pages.
 
 ## Stack
 
