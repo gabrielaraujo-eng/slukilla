@@ -1,6 +1,6 @@
 # SluKilla
 
-![Banner promocional da SluKilla](assets/slukilla-banner.png)
+![Banner promocional da SluKilla](assets/slukilla-banner-v2.png)
 
 > Jogo de luta 2D de habilidade criado por [Gabriel Lúcio de Araújo](https://github.com/gabrielaraujo-eng).
 
@@ -52,7 +52,7 @@ A versão atual é a **SluKilla v1.2.5**, com modo história inicial em desenvol
 index.html                 jogo, menu, modo história e metadados SEO
 script.js                  combate, bot, campanha e salvamento local
 style.css                  interface, HUD e cards da campanha
-assets/slukilla-banner.png banner promocional, capa do projeto e compartilhamento
+assets/slukilla-banner-v2.png banner promocional, capa do projeto e compartilhamento
 assets/slukilla-favicon.png ícone do navegador
 .github/workflows/pages.yml publicação no GitHub Pages
 versoes-antigas/           versões arquivadas do protótipo
