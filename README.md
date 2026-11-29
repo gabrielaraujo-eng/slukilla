@@ -1,0 +1,76 @@
+# SluKilla
+
+![Banner da SluKilla](assets/slukilla-banner.png)
+
+> Jogo de luta 2D de habilidade criado por [Gabriel Lúcio de Araújo](https://github.com/gabrielaraujo-eng).
+
+**[▶ Jogar SluKilla](https://gabrielaraujo-eng.github.io/slukilla/)** · **[Ver o código no GitHub](https://github.com/gabrielaraujo-eng/slukilla)**
+
+SluKilla é um jogo de luta lateral para navegador em que vencer depende de leitura, distância, timing e punição de erros. A arena acontece à noite, sob uma lua que acompanha cada round.
+
+## O que jogar
+
+- **Modo história:** campanha de quatro capítulos com adversários progressivos, progresso salvo no navegador e rival final.
+- **Bot:** dificuldades treino, normal, difícil e impossível.
+- **2 jogadores:** duelo local no mesmo teclado.
+- **Treino:** vida infinita, hitboxes, frame data e reset de posição.
+- **Combate:** golpes rápidos, fortes, baixos, agarrão, defesa, parry, dash, pulo, ataques aéreos, combos, guarda e guard break.
+- **Controles:** o P1 escolhe as próprias teclas, salvas no `localStorage`.
+
+## Como jogar
+
+Controle a distância e espere o adversário se comprometer. Defesa repetida desgasta a linha de guarda acima da vida; quando ela chega a zero, acontece o **guard break**. Um parry bem cronometrado não gasta guarda e cria uma janela para punir.
+
+O P1 configura as teclas no menu. O P2 local usa as setas para movimento, `K` e `L` para golpes, vírgula e ponto para ações complementares, seta para baixo para defesa e `/` para dash.
+
+## Rodar localmente
+
+O projeto é estático e não precisa de dependências:
+
+```shell
+git clone https://github.com/gabrielaraujo-eng/slukilla.git
+cd slukilla
+python3 -m http.server 4174
+# abra http://localhost:4174
+```
+
+## Versão atual
+
+A versão atual é a **SluKilla v1.2.5**, com modo história inicial em desenvolvimento e SEO preparado para publicação no GitHub Pages.
+
+## Stack
+
+- HTML5, CSS3 e JavaScript puro.
+- Canvas 2D para arena, lutadores, efeitos, lua e partículas.
+- `localStorage` para controles e progresso da campanha.
+- Sem backend, contas ou coleta de dados pessoais.
+- Metadados SEO, Open Graph, Twitter Card, JSON-LD `VideoGame`, `robots.txt` e `sitemap.xml`.
+
+## Estrutura
+
+```text
+index.html                 jogo, menu, modo história e metadados SEO
+script.js                  combate, bot, campanha e salvamento local
+style.css                  interface, HUD e cards da campanha
+assets/slukilla-banner.png capa do projeto e compartilhamento
+assets/slukilla-favicon.png ícone do navegador
+.github/workflows/pages.yml publicação no GitHub Pages
+versoes-antigas/           versões arquivadas do protótipo
+```
+
+## Privacidade
+
+O jogo funciona no navegador. Controles e progresso da história ficam apenas no `localStorage` do dispositivo. Não há servidor próprio, login ou coleta independente de dados.
+
+## Roadmap
+
+- Personalidades selecionáveis para o bot.
+- Escape de agarrão.
+- Paredes da arena.
+- Medidor especial.
+- Tutorial de desafios.
+- Mais personagens, arenas e áudio.
+
+## Créditos
+
+Criado por **Gabriel Lúcio de Araújo**.
