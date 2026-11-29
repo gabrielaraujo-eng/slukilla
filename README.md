@@ -1,12 +1,12 @@
 # SluKilla
 
-![Banner da SluKilla](assets/slukilla-banner.png)
+![Captura real da gameplay da SluKilla](assets/slukilla-banner.png)
 
 > Jogo de luta 2D de habilidade criado por [Gabriel Lúcio de Araújo](https://github.com/gabrielaraujo-eng).
 
 **[▶ Jogar SluKilla](https://gabrielaraujo-eng.github.io/slukilla/)** · **[Ver o código no GitHub](https://github.com/gabrielaraujo-eng/slukilla)**
 
-SluKilla é um jogo de luta lateral para navegador em que vencer depende de leitura, distância, timing e punição de erros. A arena acontece à noite, sob uma lua que acompanha cada round.
+SluKilla é um jogo de luta lateral para navegador em que vencer depende de leitura, distância, timing e punição de erros. A imagem acima é uma captura real da gameplay publicada; a arena acontece à noite, sob uma lua que acompanha cada round.
 
 ## O que jogar
 
@@ -52,7 +52,7 @@ A versão atual é a **SluKilla v1.2.5**, com modo história inicial em desenvol
 index.html                 jogo, menu, modo história e metadados SEO
 script.js                  combate, bot, campanha e salvamento local
 style.css                  interface, HUD e cards da campanha
-assets/slukilla-banner.png capa do projeto e compartilhamento
+assets/slukilla-banner.png captura real da gameplay, capa do projeto e compartilhamento
 assets/slukilla-favicon.png ícone do navegador
 .github/workflows/pages.yml publicação no GitHub Pages
 versoes-antigas/           versões arquivadas do protótipo
