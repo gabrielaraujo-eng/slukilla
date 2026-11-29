@@ -28,7 +28,7 @@
   <canvas id="game" width="1000" height="560"></canvas>
 
   <section id="menu" class="panel">
-    <small>JOGO DE LUTA · v1.3.2</small>
+    <small>JOGO DE LUTA · v1.3.3</small>
     <h1><span>S</span>LU<span>KILL</span>A</h1>
     <p>Leia o adversário. Controle a distância. Puna o erro.</p>
 
@@ -57,6 +57,14 @@
     <button class="close" id="close-controls">×</button>
     <h2>CONFIGURAÇÕES</h2>
     <div class="settings-audio"><span>ÁUDIO DO JOGO</span><button id="toggle-audio" class="settings-toggle">ATIVADO</button></div>
+    <div class="choice-title">MAPA DA ARENA</div>
+    <div class="choice-row map-choice-row">
+      <button class="choice" data-map="0">01 · CIDADE</button>
+      <button class="choice" data-map="1">02 · PASSARELA</button>
+      <button class="choice" data-map="2">03 · SAÍDA</button>
+      <button class="choice" data-map="3">04 · TELHADO</button>
+    </div>
+    <p class="hint map-hint">O mapa escolhido vale para BOT, 2 JOGADORES e TREINO. Na HISTÓRIA, cada capítulo mantém sua própria arena.</p>
     <p class="hint">Clique em uma ação e pressione qualquer tecla. A configuração fica salva neste navegador.</p>
     <div id="key-list"></div>
     <button id="reset-keys" class="secondary">RESTAURAR PADRÃO</button>
