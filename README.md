@@ -23,17 +23,6 @@ Controle a distância e espere o adversário se comprometer. Defesa repetida des
 
 O P1 configura as teclas no menu. O P2 local usa as setas para movimento, `K` e `L` para golpes, vírgula e ponto para ações complementares, seta para baixo para defesa e `/` para dash.
 
-## Rodar localmente
-
-O projeto é estático e não precisa de dependências:
-
-```shell
-git clone https://github.com/gabrielaraujo-eng/slukilla.git
-cd slukilla
-python3 -m http.server 4174
-# abra http://localhost:4174
-```
-
 ## Versão atual
 
 A versão atual é a **SluKilla v1.2.5**, com modo história inicial em desenvolvimento e SEO preparado para publicação no GitHub Pages.
