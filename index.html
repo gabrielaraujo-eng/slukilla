@@ -28,7 +28,7 @@
   <canvas id="game" width="1000" height="560"></canvas>
 
   <section id="menu" class="panel">
-    <small>JOGO DE LUTA · v1.3.0</small>
+    <small>JOGO DE LUTA · v1.3.1</small>
     <h1><span>S</span>LU<span>KILL</span>A</h1>
     <p>Leia o adversário. Controle a distância. Puna o erro.</p>
 
@@ -41,13 +41,14 @@
     </div>
 
     <button id="start-match" class="primary">COMEÇAR DUELO</button>
-    <button id="open-controls" class="secondary">CONFIGURAR TECLAS</button>
+    <button id="open-controls" class="secondary">CONFIGURAÇÕES</button>
     <div class="keys-summary" id="keys-summary"></div>
   </section>
 
   <section id="controls-menu" class="panel hidden">
     <button class="close" id="close-controls">×</button>
-    <h2>CONTROLES DO P1</h2>
+    <h2>CONFIGURAÇÕES</h2>
+    <div class="settings-audio"><span>ÁUDIO DO JOGO</span><button id="toggle-audio" class="settings-toggle">ATIVADO</button></div>
     <p class="hint">Clique em uma ação e pressione qualquer tecla. A configuração fica salva neste navegador.</p>
     <div id="key-list"></div>
     <button id="reset-keys" class="secondary">RESTAURAR PADRÃO</button>

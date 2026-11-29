@@ -27,7 +27,7 @@ O P1 configura as teclas no menu. O P2 local usa as setas para movimento, `K` e 
 
 ## Versão atual
 
-A versão atual é a **SluKilla v1.3.0**, com quatro chefes de comportamento distinto, áudio procedural do navegador e SEO preparado para publicação no GitHub Pages.
+A versão atual é a **SluKilla v1.3.1**, com quatro chefes de comportamento distinto, áudio procedural do navegador com controle nas configurações e SEO preparado para publicação no GitHub Pages.
 
 ## Stack
 
