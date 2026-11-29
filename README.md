@@ -18,7 +18,7 @@ SluKilla é um jogo de luta lateral para navegador em que vencer depende de leit
 - **Chefes:** quatro perfis de IA na história: pressão, leitura, bloqueio e adaptação.
 - **Áudio:** efeitos gerados em tempo real pela Web Audio API do navegador, sem arquivos externos.
 - **Mapas:** quatro arenas selecionáveis em CONFIGURAÇÕES para BOT, 2 jogadores e treino; a história mantém a arena de cada capítulo.
-- **MAHORAGA:** modo de desafio em que o adversário registra os comandos do P1 e adapta suas respostas ao longo das partidas, sem ganhar vida, dano, velocidade ou alcance.
+- **MAHORAGA:** modo de desafio em que o adversário registra os comandos do P1 e adapta suas respostas ao longo das partidas, sem ganhar vida, dano, velocidade ou alcance. O nome sobe por rodada e a roda central sinaliza cada nova adaptação.
 - **Controles:** o P1 escolhe as próprias teclas, salvas no `localStorage`.
 
 ## Como jogar
@@ -29,7 +29,7 @@ O P1 configura as teclas no menu. O P2 local usa as setas para movimento, `K` e 
 
 ## Versão atual
 
-A versão atual é a **SluKilla v1.4.0**, com quatro chefes de comportamento distinto, áudio procedural do navegador com controle nas configurações e SEO preparado para publicação no GitHub Pages.
+A versão atual é a **SluKilla v1.4.1**, com quatro chefes de comportamento distinto, áudio procedural do navegador com controle nas configurações e SEO preparado para publicação no GitHub Pages.
 
 ## Stack
 
