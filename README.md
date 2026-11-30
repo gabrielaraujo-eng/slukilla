@@ -29,7 +29,7 @@ O P1 configura as teclas no menu. O P2 local usa as setas para movimento, `K` e 
 
 ## Versão atual
 
-A versão atual é a **SluKilla v1.4.2**, com quatro chefes de comportamento distinto, áudio procedural do navegador com controle nas configurações e SEO preparado para publicação no GitHub Pages.
+A versão atual é a **SluKilla v1.4.3**, com o Mahoraga infinito: cada vitória aumenta o nível, uma derrota encerra a run e uma rede neural aprende os padrões do jogador. A versão anterior, **v1.4.2**, está arquivada em `versoes-antigas/slukilla-v1.4.2.zip`.
 
 ## Stack
 
