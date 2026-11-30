@@ -29,7 +29,7 @@ O P1 configura as teclas no menu. O P2 local usa as setas para movimento, `K` e 
 
 ## Versão atual
 
-A versão atual é a **SluKilla v1.4.3**, com o Mahoraga infinito: cada vitória aumenta o nível, uma derrota encerra a run e uma rede neural aprende os padrões do jogador. A versão anterior, **v1.4.2**, está arquivada em `versoes-antigas/slukilla-v1.4.2.zip`.
+A versão atual é a **SluKilla v1.4.3.1**. O modo Mahoraga é infinito, sobe um nível por round vencido, encerra a run após uma derrota e adapta as respostas com uma rede neural local. A versão anterior **v1.4.3** está em `versoes-antigas/slukilla-v1.4.3.zip`; a **v1.4.2** também permanece arquivada. Esta revisão organiza o JavaScript e o CSS para facilitar a manutenção, sem alterar as mecânicas do jogo.
 
 ## Stack
 

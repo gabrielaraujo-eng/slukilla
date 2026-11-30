@@ -1,89 +1,189 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>SluKilla — Jogo de Luta 2D</title>
-  <meta name="description" content="SluKilla é um jogo de luta 2D gratuito com modo história, treino e o desafio infinito Mahoraga, que aprende seus movimentos com uma rede neural local.">
-  <meta name="keywords" content="SluKilla, jogo de luta, jogo 2D, jogo de navegador, parry, modo história, HTML5">
-  <meta name="author" content="Gabriel Lúcio de Araújo">
-  <meta name="theme-color" content="#0b122b">
-  <link rel="canonical" href="https://gabrielaraujo-eng.github.io/slukilla/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SluKilla">
-  <meta property="og:title" content="SluKilla — Jogo de Luta 2D">
-  <meta property="og:description" content="Controle a distância, leia o adversário e vença duelos de luta 2D com habilidade.">
-  <meta property="og:url" content="https://gabrielaraujo-eng.github.io/slukilla/">
-  <meta property="og:image" content="https://gabrielaraujo-eng.github.io/slukilla/assets/slukilla-banner-v2.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SluKilla — Jogo de Luta 2D">
-  <meta name="twitter:description" content="Jogo de luta 2D com bot, história, parry, guarda e controles personalizados.">
-  <meta name="twitter:image" content="https://gabrielaraujo-eng.github.io/slukilla/assets/slukilla-banner-v2.png">
-  <link rel="icon" type="image/png" href="assets/slukilla-favicon.png?v=moon">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"SluKilla","description":"Jogo de luta 2D para navegador com modo história, bot, treino, parry e controles personalizados.","author":{"@type":"Person","name":"Gabriel Lúcio de Araújo","url":"https://github.com/gabrielaraujo-eng"},"genre":["Fighting game","Action game"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any"}</script>
-  <link rel="stylesheet" href="style.css?v=story2">
-</head>
-<body>
-<main id="app">
-  <canvas id="game" width="1000" height="560"></canvas>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SluKilla — Jogo de Luta 2D</title>
+    <meta
+      name="description"
+      content="SluKilla é um jogo de luta 2D gratuito com modo história, treino e o desafio infinito Mahoraga, que aprende seus movimentos com uma rede neural local."
+    />
+    <meta
+      name="keywords"
+      content="SluKilla, jogo de luta, jogo 2D, jogo de navegador, parry, modo história, HTML5"
+    />
+    <meta name="author" content="Gabriel Lúcio de Araújo" />
+    <meta name="theme-color" content="#0b122b" />
+    <link
+      rel="canonical"
+      href="https://gabrielaraujo-eng.github.io/slukilla/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SluKilla" />
+    <meta property="og:title" content="SluKilla — Jogo de Luta 2D" />
+    <meta
+      property="og:description"
+      content="Controle a distância, leia o adversário e vença duelos de luta 2D com habilidade."
+    />
+    <meta
+      property="og:url"
+      content="https://gabrielaraujo-eng.github.io/slukilla/"
+    />
+    <meta
+      property="og:image"
+      content="https://gabrielaraujo-eng.github.io/slukilla/assets/slukilla-banner-v2.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SluKilla — Jogo de Luta 2D" />
+    <meta
+      name="twitter:description"
+      content="Jogo de luta 2D com bot, história, parry, guarda e controles personalizados."
+    />
+    <meta
+      name="twitter:image"
+      content="https://gabrielaraujo-eng.github.io/slukilla/assets/slukilla-banner-v2.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="assets/slukilla-favicon.png?v=moon"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "SluKilla",
+        "description": "Jogo de luta 2D para navegador com modo história, bot, treino, parry e controles personalizados.",
+        "author": {
+          "@type": "Person",
+          "name": "Gabriel Lúcio de Araújo",
+          "url": "https://github.com/gabrielaraujo-eng"
+        },
+        "genre": ["Fighting game", "Action game"],
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any"
+      }
+    </script>
+    <link rel="stylesheet" href="style.css?v=story2" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game" width="1000" height="560"></canvas>
 
-  <section id="menu" class="panel">
-    <small>JOGO DE LUTA · v1.4.2</small>
-    <h1><span>S</span>LU<span>KILL</span>A</h1>
-    <p>Leia o adversário. Controle a distância. Puna o erro.</p>
+      <section id="menu" class="panel">
+        <small>JOGO DE LUTA · v1.4.3.1</small>
+        <h1><span>S</span>LU<span>KILL</span>A</h1>
+        <p>Leia o adversário. Controle a distância. Puna o erro.</p>
 
-    <div class="choice-title">MODO</div>
-    <div class="choice-row"><button class="choice active" data-mode="bot">BOT</button><button class="choice" data-mode="story">HISTÓRIA</button><button class="choice" data-mode="local">2 JOGADORES</button><button class="choice" data-mode="training">TREINO</button><button class="choice" data-mode="mahoraga">MAHORAGA</button></div>
+        <div class="choice-title">MODO</div>
+        <div class="choice-row">
+          <button class="choice active" data-mode="bot">BOT</button
+          ><button class="choice" data-mode="story">HISTÓRIA</button
+          ><button class="choice" data-mode="local">2 JOGADORES</button
+          ><button class="choice" data-mode="training">TREINO</button
+          ><button class="choice" data-mode="mahoraga">MAHORAGA</button>
+        </div>
 
-    <div id="difficulty-wrap">
-      <div class="choice-title">DIFICULDADE</div>
-      <div class="choice-row"><button class="choice" data-diff="treino">TREINO</button><button class="choice active" data-diff="normal">NORMAL</button><button class="choice" data-diff="dificil">DIFÍCIL</button><button class="choice" data-diff="impossible">IMPOSSÍVEL</button></div>
-    </div>
+        <div id="difficulty-wrap">
+          <div class="choice-title">DIFICULDADE</div>
+          <div class="choice-row">
+            <button class="choice" data-diff="treino">TREINO</button
+            ><button class="choice active" data-diff="normal">NORMAL</button
+            ><button class="choice" data-diff="dificil">DIFÍCIL</button
+            ><button class="choice" data-diff="impossible">IMPOSSÍVEL</button>
+          </div>
+        </div>
 
-    <button id="start-match" class="primary">COMEÇAR DUELO</button>
-    <button id="open-chapters" class="secondary hidden">SELECIONAR CAPÍTULO</button>
-    <button id="open-controls" class="secondary">CONFIGURAÇÕES</button>
-    <div id="mahoraga-status" class="mahoraga-status hidden"></div>
-    <div class="keys-summary" id="keys-summary"></div>
-  </section>
+        <button id="start-match" class="primary">COMEÇAR DUELO</button>
+        <button id="open-chapters" class="secondary hidden">
+          SELECIONAR CAPÍTULO
+        </button>
+        <button id="open-controls" class="secondary">CONFIGURAÇÕES</button>
+        <div id="mahoraga-status" class="mahoraga-status hidden"></div>
+        <div class="keys-summary" id="keys-summary"></div>
+      </section>
 
-  <section id="chapter-menu" class="panel hidden">
-    <button class="close" id="close-chapters">×</button>
-    <h2>SELECIONAR CAPÍTULO</h2>
-    <p class="hint">Só é possível rejogar capítulos já concluídos. Vença o próximo duelo para liberar a continuação.</p>
-    <div id="chapter-list"></div>
-  </section>
+      <section id="chapter-menu" class="panel hidden">
+        <button class="close" id="close-chapters">×</button>
+        <h2>SELECIONAR CAPÍTULO</h2>
+        <p class="hint">
+          Só é possível rejogar capítulos já concluídos. Vença o próximo duelo
+          para liberar a continuação.
+        </p>
+        <div id="chapter-list"></div>
+      </section>
 
-  <section id="controls-menu" class="panel hidden">
-    <button class="close" id="close-controls">×</button>
-    <h2>CONFIGURAÇÕES</h2>
-    <div class="settings-audio"><span>ÁUDIO DO JOGO</span><button id="toggle-audio" class="settings-toggle">ATIVADO</button></div>
-    <div class="choice-title">MAPA DA ARENA</div>
-    <div class="choice-row map-choice-row">
-      <button class="choice" data-map="0">01 · CIDADE</button>
-      <button class="choice" data-map="1">02 · PASSARELA</button>
-      <button class="choice" data-map="2">03 · SAÍDA</button>
-      <button class="choice" data-map="3">04 · TELHADO</button>
-    </div>
-    <p class="hint">Clique em uma ação e pressione qualquer tecla. A configuração fica salva neste navegador.</p>
-    <div id="key-list"></div>
-    <button id="reset-keys" class="secondary">RESTAURAR PADRÃO</button>
-  </section>
+      <section id="controls-menu" class="panel hidden">
+        <button class="close" id="close-controls">×</button>
+        <h2>CONFIGURAÇÕES</h2>
+        <div class="settings-audio">
+          <span>ÁUDIO DO JOGO</span
+          ><button id="toggle-audio" class="settings-toggle">ATIVADO</button>
+        </div>
+        <div class="choice-title">MAPA DA ARENA</div>
+        <div class="choice-row map-choice-row">
+          <button class="choice" data-map="0">01 · CIDADE</button>
+          <button class="choice" data-map="1">02 · PASSARELA</button>
+          <button class="choice" data-map="2">03 · SAÍDA</button>
+          <button class="choice" data-map="3">04 · TELHADO</button>
+        </div>
+        <p class="hint">
+          Clique em uma ação e pressione qualquer tecla. A configuração fica
+          salva neste navegador.
+        </p>
+        <div id="key-list"></div>
+        <button id="reset-keys" class="secondary">RESTAURAR PADRÃO</button>
+      </section>
 
-  <section id="match-ui" class="hidden">
-    <div class="names"><span class="p1name">P1</span><span id="rounds">0 — 0</span><span class="p2name" id="opponent-name">BOT</span></div>
-    <div class="guard-lines"><div class="guard p1"><i></i></div><div class="guard p2"><i></i></div></div>
-    <div class="health"><div class="bar p1"><i></i></div><div class="bar p2"><i></i></div></div>
-    <div class="round-info"><span id="message">prepare-se</span><button id="restart">REINICIAR</button><button id="back">MENU</button></div>
-    <div id="training-hud" class="training-hud hidden"><span>HITBOXES <b id="hitbox-state">OFF</b></span><span>FRAME DATA <b id="frame-data">aguardando</b></span><button id="toggle-hitboxes">H</button><button id="reset-position">RESET POSIÇÃO</button></div>
-    <div id="stats-hud" class="stats-hud hidden"><span>ACERTES <b id="hits-stat">0</b></span><span>ERROS <b id="whiffs-stat">0</b></span><span>PARRIES <b id="parry-stat">0</b></span><span>DANO <b id="damage-stat">0</b></span></div>
-    <div id="adaptation-hud" class="adaptation-hud hidden"><span>REDE NEURAL <b id="adaptation-count">0</b></span><span id="adaptation-copy">observando seus movimentos</span></div>
-    <div id="mahoraga-wheel" class="mahoraga-wheel hidden" aria-hidden="true"><div class="wheel-graphic"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div>
-  </section>
+      <section id="match-ui" class="hidden">
+        <div class="names">
+          <span class="p1name">P1</span><span id="rounds">0 — 0</span
+          ><span class="p2name" id="opponent-name">BOT</span>
+        </div>
+        <div class="guard-lines">
+          <div class="guard p1"><i></i></div>
+          <div class="guard p2"><i></i></div>
+        </div>
+        <div class="health">
+          <div class="bar p1"><i></i></div>
+          <div class="bar p2"><i></i></div>
+        </div>
+        <div class="round-info">
+          <span id="message">prepare-se</span
+          ><button id="restart">REINICIAR</button
+          ><button id="back">MENU</button>
+        </div>
+        <div id="training-hud" class="training-hud hidden">
+          <span>HITBOXES <b id="hitbox-state">OFF</b></span
+          ><span>FRAME DATA <b id="frame-data">aguardando</b></span
+          ><button id="toggle-hitboxes">H</button
+          ><button id="reset-position">RESET POSIÇÃO</button>
+        </div>
+        <div id="stats-hud" class="stats-hud hidden">
+          <span>ACERTES <b id="hits-stat">0</b></span
+          ><span>ERROS <b id="whiffs-stat">0</b></span
+          ><span>PARRIES <b id="parry-stat">0</b></span
+          ><span>DANO <b id="damage-stat">0</b></span>
+        </div>
+        <div id="adaptation-hud" class="adaptation-hud hidden">
+          <span>REDE NEURAL <b id="adaptation-count">0</b></span
+          ><span id="adaptation-copy">observando seus movimentos</span>
+        </div>
+        <div
+          id="mahoraga-wheel"
+          class="mahoraga-wheel hidden"
+          aria-hidden="true"
+        >
+          <div class="wheel-graphic">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b>
+          </div>
+        </div>
+      </section>
 
-  <div id="result" class="hidden"></div>
-</main>
-<script src="mahoraga-brain.js?v=neural1"></script>
-<script src="script.js?v=mahoraga-neural1"></script>
-</body>
+      <div id="result" class="hidden"></div>
+    </main>
+    <script src="mahoraga-brain.js?v=neural1"></script>
+    <script src="script.js?v=mahoraga-neural1"></script>
+  </body>
 </html>

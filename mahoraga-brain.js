@@ -2,7 +2,15 @@
   'use strict';
 
   const ACTIONS = Object.freeze([
-    'left', 'right', 'jump', 'dash', 'light', 'heavy', 'low', 'grab', 'block'
+    'left',
+    'right',
+    'jump',
+    'dash',
+    'light',
+    'heavy',
+    'low',
+    'grab',
+    'block',
   ]);
   const HISTORY_LENGTH = 4;
   const CONTEXT_LENGTH = 8;
@@ -30,15 +38,25 @@
     const outputScale = Math.sqrt(6 / (HIDDEN_SIZE + ACTIONS.length));
     return {
       samples: 0,
-      w1: Array.from({ length: INPUT_SIZE * HIDDEN_SIZE }, () => (Math.random() * 2 - 1) * inputScale),
+      w1: Array.from(
+        { length: INPUT_SIZE * HIDDEN_SIZE },
+        () => (Math.random() * 2 - 1) * inputScale,
+      ),
       b1: Array(HIDDEN_SIZE).fill(0),
-      w2: Array.from({ length: HIDDEN_SIZE * ACTIONS.length }, () => (Math.random() * 2 - 1) * outputScale),
-      b2: Array(ACTIONS.length).fill(0)
+      w2: Array.from(
+        { length: HIDDEN_SIZE * ACTIONS.length },
+        () => (Math.random() * 2 - 1) * outputScale,
+      ),
+      b2: Array(ACTIONS.length).fill(0),
     };
   }
 
   function validWeights(values, length) {
-    return Array.isArray(values) && values.length === length && values.every(Number.isFinite);
+    return (
+      Array.isArray(values) &&
+      values.length === length &&
+      values.every(Number.isFinite)
+    );
   }
 
   function loadModel(storage) {
@@ -46,17 +64,26 @@
     if (!storage) return fresh;
     try {
       const saved = JSON.parse(storage.getItem(STORAGE_KEY) || 'null');
-      if (!saved || saved.version !== 1 || !Number.isFinite(saved.samples) || saved.samples < 0) return fresh;
-      if (!validWeights(saved.w1, INPUT_SIZE * HIDDEN_SIZE) ||
-          !validWeights(saved.b1, HIDDEN_SIZE) ||
-          !validWeights(saved.w2, HIDDEN_SIZE * ACTIONS.length) ||
-          !validWeights(saved.b2, ACTIONS.length)) return fresh;
+      if (
+        !saved ||
+        saved.version !== 1 ||
+        !Number.isFinite(saved.samples) ||
+        saved.samples < 0
+      )
+        return fresh;
+      if (
+        !validWeights(saved.w1, INPUT_SIZE * HIDDEN_SIZE) ||
+        !validWeights(saved.b1, HIDDEN_SIZE) ||
+        !validWeights(saved.w2, HIDDEN_SIZE * ACTIONS.length) ||
+        !validWeights(saved.b2, ACTIONS.length)
+      )
+        return fresh;
       return {
         samples: Math.floor(saved.samples),
         w1: saved.w1,
         b1: saved.b1,
         w2: saved.w2,
-        b2: saved.b2
+        b2: saved.b2,
       };
     } catch (_) {
       return fresh;
@@ -71,7 +98,11 @@
 
     function buildInput(context) {
       const input = Array(INPUT_SIZE).fill(0);
-      for (let slot = 0; slot < Math.min(HISTORY_LENGTH, history.length); slot++) {
+      for (
+        let slot = 0;
+        slot < Math.min(HISTORY_LENGTH, history.length);
+        slot++
+      ) {
         const actionIndex = ACTIONS.indexOf(history[history.length - 1 - slot]);
         if (actionIndex >= 0) input[slot * ACTIONS.length + actionIndex] = 1;
       }
@@ -85,7 +116,7 @@
         state.playerGrounded ? 1 : 0,
         state.playerBlocking ? 1 : 0,
         state.playerDashing ? 1 : 0,
-        clamp(state.closingSpeed, -1, 1)
+        clamp(state.closingSpeed, -1, 1),
       ];
       values.forEach((value, index) => {
         input[HISTORY_LENGTH * ACTIONS.length + index] = value;
@@ -98,7 +129,8 @@
       for (let h = 0; h < HIDDEN_SIZE; h++) {
         let sum = model.b1[h];
         const offset = h * INPUT_SIZE;
-        for (let i = 0; i < INPUT_SIZE; i++) sum += model.w1[offset + i] * input[i];
+        for (let i = 0; i < INPUT_SIZE; i++)
+          sum += model.w1[offset + i] * input[i];
         hidden[h] = Math.tanh(sum);
       }
 
@@ -106,19 +138,25 @@
       for (let action = 0; action < ACTIONS.length; action++) {
         let sum = model.b2[action];
         const offset = action * HIDDEN_SIZE;
-        for (let h = 0; h < HIDDEN_SIZE; h++) sum += model.w2[offset + h] * hidden[h];
+        for (let h = 0; h < HIDDEN_SIZE; h++)
+          sum += model.w2[offset + h] * hidden[h];
         logits[action] = sum;
       }
 
       const maximum = Math.max(...logits);
-      const probabilities = logits.map(value => Math.exp(value - maximum));
+      const probabilities = logits.map((value) => Math.exp(value - maximum));
       const total = probabilities.reduce((sum, value) => sum + value, 0) || 1;
-      return { hidden, probabilities: probabilities.map(value => value / total) };
+      return {
+        hidden,
+        probabilities: probabilities.map((value) => value / total),
+      };
     }
 
     function train(input, target) {
       const result = forward(input);
-      const outputDelta = result.probabilities.map((probability, index) => probability - (index === target ? 1 : 0));
+      const outputDelta = result.probabilities.map(
+        (probability, index) => probability - (index === target ? 1 : 0),
+      );
       const hiddenDelta = Array(HIDDEN_SIZE).fill(0);
 
       for (let h = 0; h < HIDDEN_SIZE; h++) {
@@ -134,7 +172,8 @@
         for (let h = 0; h < HIDDEN_SIZE; h++) {
           const index = offset + h;
           const gradient = clamp(outputDelta[action] * result.hidden[h], -2, 2);
-          model.w2[index] -= LEARNING_RATE * (gradient + WEIGHT_DECAY * model.w2[index]);
+          model.w2[index] -=
+            LEARNING_RATE * (gradient + WEIGHT_DECAY * model.w2[index]);
         }
         model.b2[action] -= LEARNING_RATE * clamp(outputDelta[action], -2, 2);
       }
@@ -144,7 +183,8 @@
         for (let i = 0; i < INPUT_SIZE; i++) {
           const index = offset + i;
           const gradient = clamp(hiddenDelta[h] * input[i], -2, 2);
-          model.w1[index] -= LEARNING_RATE * (gradient + WEIGHT_DECAY * model.w1[index]);
+          model.w1[index] -=
+            LEARNING_RATE * (gradient + WEIGHT_DECAY * model.w1[index]);
         }
         model.b1[h] -= LEARNING_RATE * clamp(hiddenDelta[h], -2, 2);
       }
@@ -181,7 +221,7 @@
       return {
         action: ACTIONS[best],
         confidence: probabilities[best],
-        samples: model.samples
+        samples: model.samples,
       };
     }
 
@@ -197,7 +237,7 @@
       flush,
       get samples() {
         return model.samples;
-      }
+      },
     };
   }
 
