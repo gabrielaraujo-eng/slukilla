@@ -18,7 +18,7 @@ SluKilla é um jogo de luta lateral para navegador em que vencer depende de leit
 - **Chefes:** quatro perfis de IA na história: pressão, leitura, bloqueio e adaptação.
 - **Áudio:** efeitos gerados em tempo real pela Web Audio API do navegador, sem arquivos externos.
 - **Mapas:** quatro arenas selecionáveis em CONFIGURAÇÕES para BOT, 2 jogadores e treino; a história mantém a arena de cada capítulo.
-- **MAHORAGA:** modo de desafio em que o adversário registra os comandos do P1 e adapta suas respostas ao longo das partidas, sem ganhar vida, dano, velocidade ou alcance. O nome sobe por rodada e a roda central sinaliza cada nova adaptação. Ao terminar, o resultado mostra o nível alcançado e o recorde histórico salvo.
+- **MAHORAGA:** desafio infinito em que cada vitória sobe o nível e perder um único round encerra a run. Uma rede neural multicamada aprende sequências de movimento e combate e adapta as respostas sem aumentar artificialmente os atributos do adversário. O resultado mostra o nível alcançado, os rounds vencidos e o recorde histórico.
 - **Controles:** o P1 escolhe as próprias teclas, salvas no `localStorage`.
 
 ## Como jogar
@@ -35,15 +35,16 @@ A versão atual é a **SluKilla v1.4.2**, com quatro chefes de comportamento dis
 
 - HTML5, CSS3 e JavaScript puro.
 - Canvas 2D para arena, lutadores, efeitos, lua e partículas.
-- `localStorage` para controles e progresso da campanha.
-- Sem backend, contas ou coleta de dados pessoais.
+- `localStorage` para controles, progresso da campanha e pesos/amostras de aprendizado da rede neural do Mahoraga, somente neste navegador.
+- Sem backend, contas ou envio dos dados de jogo para um servidor.
 - Metadados SEO, Open Graph, Twitter Card, JSON-LD `VideoGame`, `robots.txt` e `sitemap.xml`.
 
 ## Estrutura
 
 ```text
 index.html                 jogo, menu, modo história e metadados SEO
-script.js                  combate, chefes, áudio, campanha e salvamento local
+script.js                  combate, chefes, áudio, campanha e integração do Mahoraga
+mahoraga-brain.js           rede neural online do Mahoraga, com aprendizado local
 style.css                  interface, HUD e cards da campanha
 assets/slukilla-banner-v2.png banner promocional, capa do projeto e compartilhamento
 assets/slukilla-favicon.png ícone do navegador
