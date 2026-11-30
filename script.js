@@ -243,6 +243,7 @@ function fighter(x, color, name, side, archetype = 'balanced') {
     dash: 0,
     block: false,
     blockAge: 0,
+    grabButtonDown: false,
     flash: 0,
     combo: 0,
     comboTimer: 0,
@@ -352,6 +353,8 @@ function resetRound() {
     -1,
     boss ? boss.archetype : 'balanced',
   );
+  p1.grabButtonDown = pressed(bindings.grab);
+  p2.grabButtonDown = pressed(controls[1].grab);
   if (boss && boss.boss === 'wall') {
     p2.guard = 125;
     p2.maxGuard = 125;
@@ -560,12 +563,13 @@ function beginAttack(p, type) {
   if (p === p1) recordMahoragaCommand(type);
   if (p === p1) sfx(type === 'heavy' ? 'heavy' : 'swing');
   else sfx(type === 'heavy' ? 'heavy' : 'swing');
+  // Valores: duração total, preparação, janela ativa, dano base e alcance.
   const s = styles[p.archetype],
     base = {
       light: [0.34, 0.09, 0.09, 8, 59],
       heavy: [0.67, 0.25, 0.14, 18, 76],
       low: [0.48, 0.15, 0.1, 11, 62],
-      grab: [0.43, 0.14, 0.1, 13, 49],
+      grab: [0.5, 0.22, 0.09, 10, 44],
     }[type];
   const air = !p.onGround;
   p.attack = {
@@ -588,6 +592,9 @@ function beginAttack(p, type) {
 function playerInput(p, c, dt) {
   if (p === p1 && mode === 'mahoraga')
     mahoragaObserveCooldown = Math.max(0, mahoragaObserveCooldown - dt);
+  const grabIsDown = pressed(c.grab);
+  const grabJustPressed = grabIsDown && !p.grabButtonDown;
+  p.grabButtonDown = grabIsDown;
   if (p.stun > 0) {
     p.block = false;
     return;
@@ -611,7 +618,7 @@ function playerInput(p, c, dt) {
   if (pressed(c.light)) beginAttack(p, 'light');
   if (pressed(c.heavy)) beginAttack(p, 'heavy');
   if (pressed(c.low)) beginAttack(p, 'low');
-  if (pressed(c.grab)) beginAttack(p, 'grab');
+  if (grabJustPressed) beginAttack(p, 'grab');
   if (pressed(c.dash) && p.dash <= 0) {
     if (p === p1) recordMahoragaCommand('dash');
     sfx('dash');
@@ -869,9 +876,23 @@ function hitCheck(att, def) {
   if (!overlap(box, def) || def.dash > 0) return;
   a.hit = true;
   if (a.type === 'grab' && def.block) {
-    def.stun = 0.38;
-    def.vx = att.facing * 190;
-    burst(def.x + def.w / 2, def.y + 35, '#e7d39a', 12);
+    const wasParried = def.blockAge < 0.15;
+    att.stun = wasParried ? 0.55 : 0.25;
+    att.attack = null;
+    att.vx = -att.facing * (wasParried ? 160 : 120);
+    if (wasParried) {
+      stats.parries++;
+      sfx('parry');
+      burst(att.x + att.w / 2, att.y + 30, '#e7d39a', 15);
+      document.getElementById('frame-data').textContent =
+        'PARRY · AGARRÃO PUNIDO';
+    } else {
+      def.vx = att.facing * 35;
+      sfx('guard');
+      burst(def.x + def.w / 2, def.y + 35, '#e7d39a', 12);
+      document.getElementById('frame-data').textContent =
+        'AGARRÃO DEFENDIDO';
+    }
     return;
   }
   let dmg = a.damage;

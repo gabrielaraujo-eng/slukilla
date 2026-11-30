@@ -14,7 +14,7 @@ SluKilla é um jogo de luta lateral para navegador em que vencer depende de leit
 - **Bot:** dificuldades treino, normal, difícil e impossível.
 - **2 jogadores:** duelo local no mesmo teclado.
 - **Treino:** vida infinita, hitboxes, frame data e reset de posição.
-- **Combate:** golpes rápidos, fortes, baixos, agarrão, defesa, parry, dash, pulo, ataques aéreos, combos, guarda e guard break.
+- **Combate:** golpes rápidos, fortes e baixos, agarrão de toque único, defesa, parry, dash, pulo, ataques aéreos, combos, guarda e guard break.
 - **Chefes:** quatro perfis de IA na história: pressão, leitura, bloqueio e adaptação.
 - **Áudio:** efeitos gerados em tempo real pela Web Audio API do navegador, sem arquivos externos.
 - **Mapas:** quatro arenas selecionáveis em CONFIGURAÇÕES para BOT, 2 jogadores e treino; a história mantém a arena de cada capítulo.
@@ -27,9 +27,11 @@ Controle a distância e espere o adversário se comprometer. Defesa repetida des
 
 O P1 configura as teclas no menu. O P2 local usa as setas para movimento, `K` e `L` para golpes, vírgula e ponto para ações complementares, seta para baixo para defesa e `/` para dash.
 
+Por padrão, `B` é a tecla de agarrão. O golpe tem alcance curto e preparação mais lenta. Bloquear o interrompe; um parry no tempo certo pune o atacante. Dash também pode evitá-lo, e segurar a tecla não repete o movimento.
+
 ## Versão atual
 
-A versão atual é a **SluKilla v1.4.3.1**. O modo Mahoraga é infinito, sobe um nível por round vencido, encerra a run após uma derrota e adapta as respostas com uma rede neural local. A versão anterior **v1.4.3** está em `versoes-antigas/slukilla-v1.4.3.zip`; a **v1.4.2** também permanece arquivada. Esta revisão organiza o JavaScript e o CSS para facilitar a manutenção, sem alterar as mecânicas do jogo.
+A versão atual é a **SluKilla v1.4.4**. O agarrão foi rebalanceado para ter mais preparação e menos alcance e dano, poder ser bloqueado e ser punido por parry. A versão anterior **v1.4.3.1** está em `versoes-antigas/slukilla-v1.4.3.1.zip`; as versões **v1.4.3** e **v1.4.2** também permanecem arquivadas.
 
 ## Stack
 
@@ -59,7 +61,6 @@ O jogo funciona no navegador. Controles e progresso da história ficam apenas no
 ## Roadmap
 
 - Personalidades selecionáveis para o bot.
-- Escape de agarrão.
 - Paredes da arena.
 - Medidor especial.
 - Tutorial de desafios.
