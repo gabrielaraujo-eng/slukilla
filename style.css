@@ -1105,3 +1105,34 @@ canvas {
     gap: 5px;
   }
 }
+
+/* Créditos da release e autoria do projeto. */
+.credits-copy {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0 16px;
+  padding: 18px 12px;
+  border-top: 1px solid #394346;
+  border-bottom: 1px solid #394346;
+  text-align: center;
+}
+.credits-copy p,
+.credits-copy strong,
+.credits-copy a,
+.credits-copy span {
+  margin: 0;
+}
+.credits-copy p,
+.credits-copy span {
+  color: #aeb3aa;
+  font: 10px/1.5 monospace;
+}
+.credits-copy strong {
+  color: #efe8d8;
+  font: 22px Georgia, serif;
+}
+.credits-copy a {
+  color: #c6aa68;
+  font: 11px monospace;
+  text-underline-offset: 3px;
+}

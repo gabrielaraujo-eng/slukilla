@@ -1440,6 +1440,16 @@ document.getElementById('close-chapters').onclick = () => {
   document.getElementById('chapter-menu').classList.add('hidden');
   document.getElementById('menu').classList.remove('hidden');
 };
+document.getElementById('open-credits').onclick = () => {
+  document.getElementById('menu').classList.add('hidden');
+  document.getElementById('credits-menu').classList.remove('hidden');
+};
+const closeCredits = () => {
+  document.getElementById('credits-menu').classList.add('hidden');
+  document.getElementById('menu').classList.remove('hidden');
+};
+document.getElementById('close-credits').onclick = closeCredits;
+document.getElementById('close-credits-bottom').onclick = closeCredits;
 document.getElementById('open-controls').onclick = () => {
   document.getElementById('controls-menu').classList.remove('hidden');
   renderKeys();

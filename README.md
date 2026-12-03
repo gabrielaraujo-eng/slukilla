@@ -31,7 +31,7 @@ Por padrão, `B` é a tecla de agarrão. O golpe tem alcance curto e preparaçã
 
 ## Versão atual
 
-A versão atual é a **SluKilla v1.4.4**. O agarrão foi rebalanceado para ter mais preparação e menos alcance e dano, poder ser bloqueado e ser punido por parry. A versão anterior **v1.4.3.1** está em `versoes-antigas/slukilla-v1.4.3.1.zip`; as versões **v1.4.3** e **v1.4.2** também permanecem arquivadas.
+A versão atual é a **SluKilla v1.4.5**. Ela adiciona controles de toque para jogar no celular, mantém os controles personalizados no computador e inclui uma tela de créditos dentro do jogo. A versão anterior **v1.4.4** está arquivada em `versoes-antigas/slukilla-v1.4.4.zip`; as versões **v1.4.3.1**, **v1.4.3** e **v1.4.2** também permanecem arquivadas.
 
 ## Stack
 
