@@ -19,7 +19,7 @@ SluKilla é um jogo de luta lateral para navegador em que vencer depende de leit
 - **Áudio:** efeitos gerados em tempo real pela Web Audio API do navegador, sem arquivos externos.
 - **Mapas:** quatro arenas selecionáveis em CONFIGURAÇÕES para BOT, 2 jogadores e treino; a história mantém a arena de cada capítulo.
 - **MAHORAGA:** desafio infinito em que cada vitória sobe o nível e perder um único round encerra a run. Uma rede neural multicamada aprende sequências de movimento e combate e adapta as respostas sem aumentar artificialmente os atributos do adversário. O resultado mostra o nível alcançado, os rounds vencidos e o recorde histórico.
-- **Controles:** o P1 escolhe as próprias teclas, salvas no `localStorage`.
+- **Controles:** no computador, o P1 escolhe as próprias teclas, salvas no `localStorage`; no celular, botões de toque aparecem durante a partida e usam os mesmos comandos do P1.
 
 ## Como jogar
 
@@ -36,6 +36,7 @@ A versão atual é a **SluKilla v1.4.4**. O agarrão foi rebalanceado para ter m
 ## Stack
 
 - HTML5, CSS3 e JavaScript puro.
+- Controles virtuais responsivos com Pointer Events para jogar no celular.
 - Canvas 2D para arena, lutadores, efeitos, lua e partículas.
 - `localStorage` para controles, progresso da campanha e pesos/amostras de aprendizado da rede neural do Mahoraga, somente neste navegador.
 - Sem backend, contas ou envio dos dados de jogo para um servidor.

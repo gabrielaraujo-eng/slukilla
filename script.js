@@ -4,7 +4,8 @@ const canvas = document.getElementById('game'),
 const W = 1000,
   H = 560,
   FLOOR = 455,
-  keys = new Set();
+  keys = new Set(),
+  touchKeys = new Set();
 let mode = 'bot',
   difficulty = 'normal',
   style = 'balanced',
@@ -369,6 +370,7 @@ function resetRound() {
   sfx('round');
 }
 function resetMatch() {
+  setTouchControls(true);
   roundWins = [0, 0];
   ended = false;
   mahoragaSession = { ...mahoragaDefaultMemory };
@@ -413,12 +415,14 @@ function storyIntro() {
     r = document.getElementById('result');
   document.getElementById('menu').classList.add('hidden');
   document.getElementById('match-ui').classList.add('hidden');
+  setTouchControls(false);
   r.classList.remove('hidden');
   r.innerHTML = `<div class=\"story-camera ${c.scene}\"><div class=\"story-skyline\"></div><div class=\"story-moon\"></div><div class=\"camera-vignette\"></div><div class=\"camera-title\"><small>CAPÍTULO ${storyPlayChapter + 1} / ${storyChapters.length}</small><h2>${c.title}</h2><span>${c.location}</span><b>${c.enemy}</b></div></div>`;
   running = false;
   setTimeout(() => {
     r.classList.add('hidden');
     document.getElementById('match-ui').classList.remove('hidden');
+    setTouchControls(true);
     running = true;
     resetMatch();
   }, 1350);
@@ -462,6 +466,7 @@ function start(m) {
   document.getElementById('menu').classList.add('hidden');
   document.getElementById('controls-menu').classList.add('hidden');
   document.getElementById('match-ui').classList.remove('hidden');
+  setTouchControls(true);
   resetMatch();
 }
 function keyName(k) {
@@ -554,7 +559,13 @@ function saveKeys() {
   renderKeys();
 }
 function pressed(k) {
-  return keys.has(k);
+  return keys.has(k) || touchKeys.has(k);
+}
+function setTouchControls(visible) {
+  const controlsEl = document.getElementById('touch-controls');
+  if (!controlsEl) return;
+  controlsEl.classList.toggle('hidden', !visible);
+  if (!visible) touchKeys.clear();
 }
 // Comandos do jogador, defesa e início dos golpes.
 function beginAttack(p, type) {
@@ -1265,6 +1276,7 @@ function roundFinish(winner) {
 }
 function finish(winner) {
   ended = true;
+  setTouchControls(false);
   sfx(winner === p1 ? 'win' : 'lose');
   const r = document.getElementById('result');
   r.classList.remove('hidden');
@@ -1281,6 +1293,7 @@ function finish(winner) {
     document.getElementById('again').onclick = resetMatch;
     document.getElementById('to-menu').onclick = () => {
       r.classList.add('hidden');
+      setTouchControls(false);
       document.getElementById('match-ui').classList.add('hidden');
       document.getElementById('menu').classList.remove('hidden');
       running = false;
@@ -1309,6 +1322,7 @@ function finish(winner) {
     };
     document.getElementById('to-menu').onclick = () => {
       r.classList.add('hidden');
+      setTouchControls(false);
       document.getElementById('match-ui').classList.add('hidden');
       document.getElementById('menu').classList.remove('hidden');
       running = false;
@@ -1366,6 +1380,25 @@ window.addEventListener('keydown', (e) => {
   keys.add(k);
 });
 window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+document.querySelectorAll('[data-touch]').forEach((button) => {
+  const action = button.dataset.touch;
+  const press = (event) => {
+    event.preventDefault();
+    initAudio();
+    if (button.setPointerCapture && event.pointerId !== undefined)
+      button.setPointerCapture(event.pointerId);
+    touchKeys.add(bindings[action]);
+  };
+  const release = (event) => {
+    event.preventDefault();
+    touchKeys.delete(bindings[action]);
+  };
+  button.addEventListener('pointerdown', press);
+  button.addEventListener('pointerup', release);
+  button.addEventListener('pointercancel', release);
+  button.addEventListener('pointerleave', release);
+  button.addEventListener('lostpointercapture', release);
+});
 document.querySelectorAll('[data-mode]').forEach(
   (b) =>
     (b.onclick = () => {
@@ -1436,6 +1469,7 @@ document.getElementById('reset-keys').onclick = () => {
 document.getElementById('restart').onclick = resetMatch;
 document.getElementById('back').onclick = () => {
   running = false;
+  setTouchControls(false);
   document.getElementById('match-ui').classList.add('hidden');
   document.getElementById('menu').classList.remove('hidden');
 };

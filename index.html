@@ -6,7 +6,7 @@
     <title>SluKilla — Jogo de Luta 2D</title>
     <meta
       name="description"
-      content="SluKilla é um jogo de luta 2D gratuito com modo história, treino e o desafio infinito Mahoraga, que aprende seus movimentos com uma rede neural local."
+      content="SluKilla é um jogo de luta 2D gratuito para computador e celular, com modo história, treino e o desafio infinito Mahoraga, que aprende seus movimentos com uma rede neural local."
     />
     <meta
       name="keywords"
@@ -23,7 +23,7 @@
     <meta property="og:title" content="SluKilla — Jogo de Luta 2D" />
     <meta
       property="og:description"
-      content="Controle a distância, leia o adversário e vença duelos de luta 2D com habilidade."
+      content="Controle a distância, leia o adversário e vença duelos de luta 2D no computador ou no celular com controles de toque."
     />
     <meta
       property="og:url"
@@ -37,7 +37,7 @@
     <meta name="twitter:title" content="SluKilla — Jogo de Luta 2D" />
     <meta
       name="twitter:description"
-      content="Jogo de luta 2D com bot, história, parry, guarda e controles personalizados."
+      content="Jogo de luta 2D com bot, história, parry, guarda, controles personalizados e suporte a celular."
     />
     <meta
       name="twitter:image"
@@ -53,7 +53,7 @@
         "@context": "https://schema.org",
         "@type": "VideoGame",
         "name": "SluKilla",
-        "description": "Jogo de luta 2D para navegador com modo história, bot, treino, parry e controles personalizados.",
+        "description": "Jogo de luta 2D para navegador, computador e celular, com modo história, bot, treino, parry e controles de toque.",
         "author": {
           "@type": "Person",
           "name": "Gabriel Lúcio de Araújo",
@@ -102,6 +102,7 @@
         <button id="open-controls" class="secondary">CONFIGURAÇÕES</button>
         <div id="mahoraga-status" class="mahoraga-status hidden"></div>
         <div class="keys-summary" id="keys-summary"></div>
+        <div class="mobile-hint">NO CELULAR · USE OS CONTROLES NA TELA</div>
       </section>
 
       <section id="chapter-menu" class="panel hidden">
@@ -186,6 +187,22 @@
           </div>
         </div>
       </section>
+
+      <div id="touch-controls" class="touch-controls hidden" aria-label="Controles de toque do jogador 1">
+        <div class="touch-movement" aria-label="Movimento">
+          <button type="button" class="touch-button touch-up" data-touch="jump" aria-label="Pular">▲</button>
+          <button type="button" class="touch-button" data-touch="left" aria-label="Mover para a esquerda">◀</button>
+          <button type="button" class="touch-button" data-touch="right" aria-label="Mover para a direita">▶</button>
+        </div>
+        <div class="touch-actions" aria-label="Ações de combate">
+          <button type="button" class="touch-button" data-touch="light" aria-label="Golpe rápido">RÁPIDO</button>
+          <button type="button" class="touch-button" data-touch="heavy" aria-label="Golpe forte">FORTE</button>
+          <button type="button" class="touch-button" data-touch="grab" aria-label="Agarrão">AGARRAR</button>
+          <button type="button" class="touch-button" data-touch="low" aria-label="Golpe baixo">BAIXO</button>
+          <button type="button" class="touch-button touch-block" data-touch="block" aria-label="Defender e aparar">DEFESA</button>
+          <button type="button" class="touch-button" data-touch="dash" aria-label="Dash">DASH</button>
+        </div>
+      </div>
 
       <div id="result" class="hidden"></div>
     </main>
