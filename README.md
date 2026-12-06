@@ -3,6 +3,7 @@
 ![Banner promocional da SluKilla](assets/slukilla-banner-v2.png)
 
 > Jogo de luta 2D de habilidade criado por [Gabriel Lúcio de Araújo](https://github.com/gabrielaraujo-eng).
+
 ![Top Language](https://img.shields.io/github/languages/top/gabrielaraujo-eng/slukilla)
 ![Languages Count](https://img.shields.io/github/languages/count/gabrielaraujo-eng/slukilla)
 ![Code Size](https://img.shields.io/github/languages/code-size/gabrielaraujo-eng/slukilla)
